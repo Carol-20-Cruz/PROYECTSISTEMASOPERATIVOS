@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador SO - Universidad CORHUILA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- PANTALLA DE BIENVENIDA -->
+<!-- ============================================================ -->
+<div id="welcome-screen">
+  <div class="welcome-box">
+    <div class="welcome-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+    </div>
+    <div class="welcome-badge">CORHUILA — Corporacion Universitaria del Huila</div>
+    <h1 class="welcome-title">Simulador de Algoritmos de Sistemas Operativos</h1>
+    <p class="welcome-sub">Ingenieria de Sistemas · VI Semestre · Sistemas Operativos</p>
+    <div class="welcome-cards">
+      <div class="wcard">
+        <div class="wcard-num">01</div>
+        <div class="wcard-title">Round Robin</div>
+        <div class="wcard-desc">Administracion de Procesos — Planificacion de CPU con quantum fijo</div>
+      </div>
+      <div class="wcard">
+        <div class="wcard-num">02</div>
+        <div class="wcard-title">Reemplazo de Pagina</div>
+        <div class="wcard-desc">Administracion de Memoria — 5 algoritmos: FIFO, LRU, Optimo, Segunda Oportunidad, LFU</div>
+      </div>
+      <div class="wcard">
+        <div class="wcard-num">03</div>
+        <div class="wcard-title">Planificacion de Disco</div>
+        <div class="wcard-desc">Stallings pag. 507 — 4 algoritmos: FIFO, SSTF, SCAN, C-SCAN</div>
+      </div>
+      <div class="wcard">
+        <div class="wcard-num">04</div>
+        <div class="wcard-title">Comparacion</div>
+        <div class="wcard-desc">Ejecuta todos los algoritmos simultaneamente y compara cual es mas eficiente</div>
+      </div>
+    </div>
+    <button class="welcome-btn" onclick="enterApp()">Ingresar al Simulador</button>
+    <div class="welcome-footer">Neiva, Huila — 2026</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- APLICACION PRINCIPAL -->
+<!-- ============================================================ -->
+<div id="app" style="display:none">
+
+  <div class="header">
+    <div class="header-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+    </div>
+    <div class="header-text">
+      <h1>Simulador de Sistemas Operativos — CORHUILA</h1>
+      <p>Ingenieria de Sistemas · Administracion de Procesos, Memoria y Disco</p>
+    </div>
+    <button class="header-home" onclick="goHome()" title="Volver al inicio">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="goTab('rr')"><span class="tab-num">1</span> Round Robin</button>
+    <button class="tab" onclick="goTab('pg')"><span class="tab-num">2</span> Reemplazo de Pagina</button>
+    <button class="tab" onclick="goTab('dk')"><span class="tab-num">3</span> Planificacion de Disco</button>
+    <button class="tab tab-compare" onclick="goTab('cmp')"><span class="tab-num">4</span> Comparacion</button>
+  </div>
+
+  <div class="main">
+
+    <!-- MODULO 1: ROUND ROBIN -->
+    <div id="tab-rr" class="section active">
+      <div class="ctx">
+        <div class="ctx-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div>
+          <strong>Modulo 1 — Round Robin (Administracion de Procesos)</strong><br>
+          El CPU atiende cada proceso durante un tiempo fijo llamado <strong>quantum</strong>.
+          Si el proceso no termina, vuelve al final de la cola y espera su turno.
+          Aplicado a: solicitudes de inscripcion de materias en el servidor universitario.
+          <div class="ctx-grid">
+            <div class="ctx-item"><div class="ci-t">Proceso</div><div class="ci-d">Solicitud de inscripcion de un estudiante</div></div>
+            <div class="ctx-item"><div class="ci-t">CPU</div><div class="ci-d">Servidor que procesa las inscripciones</div></div>
+            <div class="ctx-item"><div class="ci-t">Quantum</div><div class="ci-d">Tiempo maximo por turno en el servidor</div></div>
+            <div class="ctx-item"><div class="ci-t">Cola</div><div class="ci-d">Lista de estudiantes esperando turno</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Registrar Procesos</div>
+          <div class="frow">
+            <div class="fg"><label>ID Proceso</label><input id="rr-id" value="P1" style="width:80px"></div>
+            <div class="fg"><label>Llegada</label><input id="rr-arr" type="number" value="0" min="0" style="width:80px"></div>
+            <div class="fg"><label>Rafaga (ms)</label><input id="rr-bst" type="number" value="6" min="1" style="width:80px"></div>
+            <button class="btn btn-out" onclick="rrAdd()">+ Agregar</button>
+          </div>
+          <div class="frow">
+            <button class="btn btn-out" onclick="rrEjemplo()">Cargar ejemplo</button>
+            <button class="btn btn-out" onclick="rrLimpiar()">Limpiar</button>
+          </div>
+          <div class="scroll-x">
+            <table class="tbl">
+              <thead><tr><th>Proceso</th><th>Llegada</th><th>Rafaga</th><th></th></tr></thead>
+              <tbody id="rr-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Configurar Quantum</div>
+          <p style="font-size:0.78rem;color:#64748b;margin-bottom:14px">Tiempo maximo que el CPU atiende a cada proceso antes de pasar al siguiente.</p>
+          <div class="frow">
+            <div class="fg"><label>Quantum (ms)</label><input id="rr-q" type="number" value="3" min="1" style="width:100px"></div>
+            <button class="btn btn-blue" onclick="rrSimular()">Simular</button>
+          </div>
+        </div>
+      </div>
+      <div id="rr-out"></div>
+    </div>
+
+    <!-- MODULO 2: REEMPLAZO DE PAGINA -->
+    <div id="tab-pg" class="section">
+      <div class="ctx">
+        <div class="ctx-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11.5H4v-3h11v3zm0-4H4v-3h11v3zm5 4h-3V7h3v8.5z"/></svg>
+        </div>
+        <div>
+          <strong>Modulo 2 — Reemplazo de Pagina (Administracion de Memoria)</strong><br>
+          La RAM tiene espacio limitado llamado marcos. Cuando se necesita una pagina que no esta en RAM
+          ocurre un <strong>Fallo de pagina</strong>. El algoritmo decide que pagina sacar para cargar la nueva.
+          Aplicado a: expedientes academicos en el servidor universitario.
+          <div class="ctx-grid">
+            <div class="ctx-item"><div class="ci-t">Marco (frame)</div><div class="ci-d">Espacio disponible en la RAM</div></div>
+            <div class="ctx-item"><div class="ci-t">Pagina</div><div class="ci-d">Expediente academico del estudiante</div></div>
+            <div class="ctx-item"><div class="ci-t">Fallo de pagina</div><div class="ci-d">Expediente no esta en RAM</div></div>
+            <div class="ctx-item"><div class="ci-t">Acierto (HIT)</div><div class="ci-d">Expediente ya estaba en RAM</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Configuracion de Memoria</div>
+          <div class="frow">
+            <div class="fg"><label>Marcos en RAM</label><input id="pg-f" type="number" value="3" min="1" max="8" style="width:90px"></div>
+            <div class="fg" style="flex:1"><label>Cadena de referencia</label>
+              <input id="pg-ref" type="text" value="7 0 1 2 0 3 0 4 2 3 0 3 2" style="width:100%"></div>
+          </div>
+          <button class="btn btn-out" onclick="pgEjemplo()">Cargar ejemplo</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Seleccionar Algoritmo</div>
+          <div class="pills">
+            <button class="pill active" id="pg-fifo" onclick="pgSel('fifo')">FIFO</button>
+            <button class="pill" id="pg-lru"  onclick="pgSel('lru')">LRU</button>
+            <button class="pill" id="pg-opt"  onclick="pgSel('opt')">Optimo</button>
+            <button class="pill" id="pg-sc"   onclick="pgSel('sc')">Segunda Oportunidad</button>
+            <button class="pill" id="pg-lfu"  onclick="pgSel('lfu')">LFU</button>
+          </div>
+          <button class="btn btn-blue" onclick="pgSimular()">Simular</button>
+        </div>
+      </div>
+      <div id="pg-out"></div>
+    </div>
+
+    <!-- MODULO 3: PLANIFICACION DE DISCO -->
+    <div id="tab-dk" class="section">
+      <div class="ctx">
+        <div class="ctx-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+        </div>
+        <div>
+          <strong>Modulo 3 — Planificacion de Disco (Stallings, pag. 507)</strong><br>
+          El disco duro tiene un cabezal que se mueve para leer datos en distintas posiciones llamadas cilindros.
+          El algoritmo decide el orden para minimizar el movimiento total del cabezal.
+          Aplicado a: archivos de calificaciones en el servidor universitario.
+          <div class="ctx-grid">
+            <div class="ctx-item"><div class="ci-t">Cabezal</div><div class="ci-d">Lector del disco que se desplaza</div></div>
+            <div class="ctx-item"><div class="ci-t">Cilindro</div><div class="ci-d">Posicion donde esta el archivo</div></div>
+            <div class="ctx-item"><div class="ci-t">Solicitud</div><div class="ci-d">Pedido de lectura de un archivo</div></div>
+            <div class="ctx-item"><div class="ci-t">Movimiento</div><div class="ci-d">Distancia recorrida por el cabezal</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">Configuracion del Disco</div>
+          <div class="frow">
+            <div class="fg"><label>Total de cilindros</label><input id="dk-max" type="number" value="200" style="width:110px"></div>
+            <div class="fg"><label>Posicion inicial del cabezal</label><input id="dk-head" type="number" value="53" style="width:110px"></div>
+          </div>
+          <div class="frow">
+            <div class="fg" style="flex:1"><label>Solicitudes de lectura (cilindros separados por espacio)</label>
+              <input id="dk-q" type="text" value="98 183 37 122 14 124 65 67" style="width:100%"></div>
+          </div>
+          <div class="frow">
+            <div class="fg" id="dk-dir-wrap" style="display:none">
+              <label>Direccion del cabezal</label>
+              <select id="dk-dir">
+                <option value="right">Hacia cilindros mayores</option>
+                <option value="left">Hacia cilindros menores</option>
+              </select>
+            </div>
+            <button class="btn btn-out" onclick="dkEjemplo()">Cargar ejemplo</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Seleccionar Algoritmo</div>
+          <div class="pills">
+            <button class="pill active" id="dk-fcfs"  onclick="dkSel('fcfs')">FIFO / FCFS</button>
+            <button class="pill" id="dk-sstf"  onclick="dkSel('sstf')">SSTF</button>
+            <button class="pill" id="dk-scan"  onclick="dkSel('scan')">SCAN</button>
+            <button class="pill" id="dk-cscan" onclick="dkSel('cscan')">C-SCAN</button>
+          </div>
+          <button class="btn btn-blue" onclick="dkSimular()">Simular</button>
+        </div>
+      </div>
+      <div id="dk-out"></div>
+    </div>
+
+    <!-- MODULO 4: COMPARACION -->
+    <div id="tab-cmp" class="section">
+      <div class="ctx">
+        <div class="ctx-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+        </div>
+        <div>
+          <strong>Modulo 4 — Comparacion de Algoritmos</strong><br>
+          Ejecuta todos los algoritmos al mismo tiempo con los mismos datos y compara cual es mas eficiente.
+          Util para entender las diferencias entre cada algoritmo y elegir el mejor segun el contexto.
+        </div>
+      </div>
+
+      <!-- COMPARACION REEMPLAZO DE PAGINA -->
+      <div class="card">
+        <div class="card-title">Comparar — Reemplazo de Pagina (5 algoritmos)</div>
+        <div class="frow">
+          <div class="fg"><label>Marcos en RAM</label><input id="cmp-f" type="number" value="3" min="1" max="8" style="width:90px"></div>
+          <div class="fg" style="flex:1"><label>Cadena de referencia</label>
+            <input id="cmp-ref" type="text" value="7 0 1 2 0 3 0 4 2 3 0 3 2" style="width:100%"></div>
+          <button class="btn btn-blue" onclick="cmpPagina()">Comparar</button>
+        </div>
+        <div id="cmp-pg-out"></div>
+      </div>
+
+      <!-- COMPARACION DISCO -->
+      <div class="card">
+        <div class="card-title">Comparar — Planificacion de Disco (4 algoritmos)</div>
+        <div class="frow">
+          <div class="fg"><label>Total cilindros</label><input id="cmp-max" type="number" value="200" style="width:100px"></div>
+          <div class="fg"><label>Cabezal inicial</label><input id="cmp-head" type="number" value="53" style="width:100px"></div>
+          <div class="fg" style="flex:1"><label>Solicitudes</label>
+            <input id="cmp-dk" type="text" value="98 183 37 122 14 124 65 67" style="width:100%"></div>
+          <button class="btn btn-blue" onclick="cmpDisco()">Comparar</button>
+        </div>
+        <div id="cmp-dk-out"></div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script src="script.js"></script>
+</body>
+</html>
